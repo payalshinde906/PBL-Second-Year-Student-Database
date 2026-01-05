@@ -1,0 +1,176 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>DY Patil University Student Database</title> 
+    <style> 
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            padding: 20px; 
+        } 
+        h1 { 
+            text-align: center; 
+            color: #003366; 
+        } 
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-bottom: 30px; 
+        } 
+        table, th, td { 
+            border: 1px solid #ddd; 
+        } 
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+        } 
+        th { 
+            background-color: #003366; 
+            color: white; 
+        } 
+        .chart-container { 
+            width: 100%; 
+            display: flex; 
+            justify-content: space-around; 
+        } 
+        .bar { 
+            width: 30px; 
+            margin: 0 5px; 
+            background-color: #003366; 
+            color: white; 
+            text-align: center; 
+            padding-top: 10px; 
+        } 
+    </style> 
+</head> 
+<body> 
+    <h1>DY Patil University Student Database</h1> 
+ 
+    <label for="student-id">Enter Student ID (1-10) or 'all' to show all: </label> 
+    <input type="text" id="student-id"> 
+    <button onclick="showStudent()">Show Student</button> 
+ 
+    <table id="student-table"> 
+        <thead> 
+            <tr> 
+                <th>Student ID</th> 
+                <th>Name</th> 
+                <th>Major</th> 
+                <th>Grade</th> 
+                <th>Attendance</th> 
+            </tr> 
+        </thead> 
+        <tbody> 
+            <tr data-id="1"> 
+                <td>1</td> 
+                <td>Rajesh Sharma</td> 
+                <td>Computer Science</td> 
+                <td>A</td> 
+                <td>95%</td> 
+            </tr> 
+            <tr data-id="2"> 
+                <td>2</td> 
+                <td>Anjali Verma</td> 
+                <td>Mechanical Engineering</td> 
+                <td>B+</td> 
+                <td>89%</td> 
+            </tr> 
+            <tr data-id="3"> 
+                <td>3</td> 
+                <td>Suresh Patel</td> 
+                <td>Electrical Engineering</td> 
+                <td>A-</td> 
+                <td>92%</td> 
+            </tr> 
+            <tr data-id="4"> 
+                <td>4</td> 
+                <td>Pooja Reddy</td> 
+                <td>Civil Engineering</td> 
+                <td>B</td> 
+                <td>85%</td> 
+            </tr> 
+            <tr data-id="5"> 
+                <td>5</td> 
+                <td>Amit Singh</td> 
+                <td>Computer Science</td> 
+                <td>A</td> 
+                <td>97%</td> 
+            </tr> 
+            <tr data-id="6"> 
+                <td>6</td> 
+                <td>Neha Kapoor</td> 
+                <td>Information Technology</td> 
+                <td>A</td> 
+                <td>94%</td> 
+            </tr> 
+            <tr data-id="7"> 
+                <td>7</td> 
+                <td>Vikram Das</td> 
+                <td>Mechanical Engineering</td> 
+                <td>B+</td> 
+                <td>88%</td> 
+            </tr> 
+            <tr data-id="8"> 
+                <td>8</td> 
+                <td>Kiran Rao</td> 
+                <td>Electrical Engineering</td> 
+                <td>A-</td> 
+                <td>91%</td> 
+            </tr> 
+            <tr data-id="9"> 
+                <td>9</td> 
+                <td>Meera Nair</td> 
+                <td>Civil Engineering</td> 
+                <td>B</td> 
+                <td>84%</td> 
+            </tr> 
+            <tr data-id="10"> 
+                <td>10</td> 
+                <td>Rohit Deshmukh</td> 
+                <td>Information Technology</td> 
+                <td>A</td> 
+                <td>96%</td> 
+            </tr> 
+        </tbody> 
+    </table> 
+ 
+    <div class="chart-container"> 
+        <div class="bar" style="height: 95px;">95%</div> 
+        <div class="bar" style="height: 89px;">89%</div> 
+        <div class="bar" style="height: 92px;">92%</div> 
+        <div class="bar" style="height: 85px;">85%</div> 
+        <div class="bar" style="height: 97px;">97%</div> 
+        <div class="bar" style="height: 94px;">94%</div> 
+        <div class="bar" style="height: 88px;">88%</div> 
+        <div class="bar" style="height: 91px;">91%</div> 
+        <div class="bar" style="height: 84px;">84%</div> 
+        <div class="bar" style="height: 96px;">96%</div> 
+    </div> 
+ 
+    <script> 
+        function showStudent() { 
+            const studentId = document.getElementById('student-id').value; 
+            const rows = document.querySelectorAll('#student-table tbody tr'); 
+             
+            rows.forEach(row => { 
+                row.style.display = 'none'; 
+            }); 
+ 
+            if (studentId === 'all') { 
+                rows.forEach(row => { 
+                    row.style.display = ''; 
+                }); 
+            } else { 
+                const row = document.querySelector(`#student-table tbody tr[data-id="${studentId}"]`); 
+                if (row) { 
+                    row.style.display = ''; 
+                } else { 
+                    alert('Invalid Student ID'); 
+                } 
+            } 
+        } 
+    </script> 
+</body> 
+</html>
